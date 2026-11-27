@@ -694,18 +694,38 @@ img{display:block;max-width:100%}
     ferro: ['M8 46h48l-4-12c-3-8-10-12-20-12H20', 'M20 22c0-6 4-10 10-10h12', 'M8 46v4h48v-4'],
     varal: ['M10 56l12-40h20l12 40', 'M15 42h34', 'M19 30h26'],
     tabua: ['M10 18h36c4 0 6 2 6 6v20c0 4-2 6-6 6H10z', 'M52 30h6v8h-6', 'M18 28h16M18 36h22'],
+    taca: ['M21 8h22c0 15-4 23-11 23S21 23 21 8z', 'M22 17h20', 'M32 31v21', 'M22 56h20'],
+    forma: ['M6 24h52', 'M10 24l4 24h36l4-24', 'M18 34h28', 'M6 24c-3 0-3 6 0 6M58 24c3 0 3 6 0 6'],
+    lixeira: ['M12 18h40', 'M26 18v-6h12v6', 'M17 18l3 38h24l3-38', 'M27 26v22M37 26v22'],
+    mop: ['M42 6L30 40', 'M14 40h30l-3 10H17z', 'M19 50l-2 8M25 50l-1 8M31 50v8M37 50l1 8'],
+    furadeira: ['M8 16h32c5 0 8 3 8 8s-3 8-8 8H8z', 'M48 24h10', 'M18 32l-4 24h14l2-24', 'M26 38h5'],
+    ferramenta: ['M46 8a12 12 0 0 0-14 16L10 46a6 6 0 0 0 8 8l22-22a12 12 0 0 0 16-14l-8 8-7-2-2-7z'],
+    cabide: ['M32 24v-4c0-3 6-4 6-9a6 6 0 0 0-12 0', 'M32 24L6 44h52z'],
+    tesoura: ['M14 46a7 7 0 1 0 14 0a7 7 0 1 0-14 0', 'M36 46a7 7 0 1 0 14 0a7 7 0 1 0-14 0', 'M25 40L45 8M39 40L19 8'],
+    colher: ['M22 6c7 0 10 8 8 15s-9 9-12 4s-3-19 4-19z', 'M23 28v30', 'M38 6h12v16H38z', 'M44 22v36'],
+    bowl: ['M8 28h48c0 14-10 24-24 24S8 42 8 28z', 'M24 58h16', 'M15 36c4 6 9 9 17 10'],
+    garrafa: ['M26 6h12v8l6 8v34c0 2-2 4-4 4H24c-2 0-4-2-4-4V22l6-8z', 'M20 32h24'],
+    balanca: ['M10 20h44v34H10z', 'M18 28h28v10H18z', 'M32 28l4 8', 'M24 46h16'],
   });
   const PALAVRAS = [
-    [/air ?fryer|fritadeira/, 'airfryer'], [/panela|frigideira|cacarola|caldeirao/, 'panela'],
-    [/faca|faqueiro|talher|garfo/, 'talher'], [/copo|taca|jarra/, 'copo'],
-    [/cafeteira|cafe|xicara|caneca|chaleira|bule/, 'xicara'], [/aparelho de jantar|prato|travessa/, 'prato'],
+    [/tabua de passar/, 'lavanderia'], [/balde de gelo/, 'bowl'], [/escova/, 'banheiro'],
+    [/pano|avental|luva/, 'toalha'], [/taca/, 'taca'], [/caixa de ferramentas/, 'ferramenta'],
+    [/furadeira|parafusadeira/, 'furadeira'], [/robo aspirador/, 'aspirador'], [/lixeira|balde/, 'lixeira'],
+    [/\bmop\b|vassoura|rodo/, 'mop'], [/cabide/, 'cabide'], [/tesoura/, 'tesoura'], [/balanca/, 'balanca'],
+    [/forma|assadeira|lasanheira|marinex|refratario/, 'forma'], [/garrafa|jarra/, 'garrafa'],
+    [/air ?fryer|fritadeira/, 'airfryer'], [/panela|frigideira|cacarola|caldeirao|pipoqueira/, 'panela'],
+    [/faca|faqueiro|talher|garfo|cortador|descascador|mandolina/, 'talher'], [/copo/, 'copo'],
+    [/cafeteira|cafe|xicara|caneca|chaleira|bule/, 'xicara'], [/aparelho de jantar|prato|travessa|jogo americano|boleira/, 'prato'],
+    [/sobremesa/, 'talher'], [/colher|pegador|espatula|fouet|espremedor|acendedor/, 'colher'], [/bowl|bacia|escorredor de (macarrao|arroz)/, 'bowl'],
     [/luminaria|abajur|lampada/, 'luminaria'], [/espelho/, 'espelho'], [/almofada|travesseiro/, 'almofada'],
     [/toalha/, 'toalha'], [/liquidificador|batedeira|mixer|processador/, 'liquidificador'],
     [/aspirador/, 'aspirador'], [/tapete/, 'tapete'], [/pote|organizador/, 'pote'], [/ferro/, 'ferro'],
     [/varal/, 'varal'], [/tabua/, 'tabua'], [/cama|edredom|lencol|colcha/, 'quarto'], [/vaso|planta/, 'decoracao'],
-    [/cesto/, 'lavanderia'], [/manta|sofa/, 'sala'], [/escorredor/, 'pote'],
+    [/cesto|pregador|tabua de passar/, 'lavanderia'], [/manta|sofa/, 'sala'], [/escorredor|porta-|suporte|saleiro|pote/, 'pote'],
+    [/escova/, 'banheiro'],
   ];
-  const ALIAS = { eletro: 'cozinha', eletrodomesticos: 'cozinha', mesa: 'cozinha', decor: 'decoracao', limpeza: 'lavanderia', 'area de servico': 'lavanderia', varanda: 'decoracao', jardim: 'decoracao' };
+  const ALIAS = { 'panelas e formas': 'panela', utensilios: 'colher', eletros: 'liquidificador', 'mesa e bar': 'prato', organizacao: 'pote',
+    'quarto e banheiro': 'toalha', 'limpeza e lavanderia': 'lavanderia', ferramentas: 'ferramenta', eletro: 'cozinha', eletrodomesticos: 'cozinha', mesa: 'cozinha', decor: 'decoracao', limpeza: 'lavanderia', 'area de servico': 'lavanderia', varanda: 'decoracao', jardim: 'decoracao' };
   const iconeDe = (it) => {
     const nome = norm(it.nome);
     const achado = PALAVRAS.find(([re]) => re.test(nome));
