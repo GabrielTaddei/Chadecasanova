@@ -34,7 +34,8 @@ const CONFIG = {
   },
   endereco: 'Rua Cacilda Ouro, 58',
   bairro: 'Engenho do Mato, Niterói',
-  recadoLista: 'Escolha um presente abaixo. Quando você confirma, ele sai da lista para ninguém repetir. Os valores são só uma referência.',
+  recadoLista: 'Escolha um presente abaixo. Quando você confirma, ele sai da lista para ninguém repetir.',
+  mostrarPrecos: false,    // true mostra o preço de referência da planilha para os convidados
   entrega: 'Compre onde preferir e leve no dia do chá.',
 
   // Escala de níveis dos presentes. A coluna "Nível" da planilha usa estes nomes.
@@ -1317,7 +1318,7 @@ img{display:block;max-width:100%}
         tagNivel(it),
         h('h4', { text: it.nome }),
         it.descricao ? h('p', { class: 'desc', text: it.descricao }) : null,
-        h('div', { class: 'preco-linha' }, it.preco != null ? h('span', { class: 'preco', text: dinheiro(it.preco) }) : null, extra)),
+        h('div', { class: 'preco-linha' }, (CONFIG.mostrarPrecos && it.preco != null) ? h('span', { class: 'preco', text: dinheiro(it.preco) }) : null, extra)),
       botao);
     if (!reduz && !S.revelados.has(it.id)) { li.classList.add('pre'); cardIO.observe(li); }
     return li;
@@ -1556,10 +1557,10 @@ img{display:block;max-width:100%}
     corpo.replaceChildren(
       h('ul', { class: 'itens-sacola' }, itens.map((it) => h('li', null,
         foto(it, 'mini'),
-        h('div', null, h('div', { class: 'nome', text: it.nome }), it.preco != null ? h('div', { class: 'val', text: dinheiro(it.preco) }) : null),
+        h('div', null, h('div', { class: 'nome', text: it.nome }), (CONFIG.mostrarPrecos && it.preco != null) ? h('div', { class: 'val', text: dinheiro(it.preco) }) : null),
         h('button', { type: 'button', class: 'remover', 'aria-label': 'Remover ' + it.nome, text: 'Remover', disabled: S.enviando,
           onclick: () => { S.sacola.delete(it.id); salvarSacola(); S.aviso = ''; renderPainel(); renderSacolaBtn(); atualizarCard(it.id); } })))),
-      total > 0 ? h('div', { class: 'total' }, h('span', { text: 'Total de referência' }), h('span', { text: dinheiro(total) })) : null,
+      (CONFIG.mostrarPrecos && total > 0) ? h('div', { class: 'total' }, h('span', { text: 'Total de referência' }), h('span', { text: dinheiro(total) })) : null,
       h('p', { class: 'nota', text: 'Ao confirmar, ' + (n > 1 ? 'esses presentes saem' : 'esse presente sai') + ' da lista para os outros convidados. ' + (CONFIG.entrega || '') }),
       form);
     corpo.querySelector('#fNome').value = rascunho.nome || '';
