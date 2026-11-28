@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chá de casa nova | Carol e Gabriel</title>
 <!-- Texto que aparece quando o link é compartilhado no WhatsApp -->
-<meta name="description" content="Chá de casa nova da Carol e do Gabriel: 05 de dezembro, em Niterói. Escolha um presente e confirme sua presença.">
+<meta name="description" content="Chá de casa nova da Carol e do Gabriel: 05 de dezembro, em Niterói. Reserve um presente e confirme sua presença.">
 <meta property="og:title" content="Chá de casa nova | Carol e Gabriel">
-<meta property="og:description" content="05 de dezembro, às 17h, em Niterói. Escolha um presente e confirme sua presença.">
+<meta property="og:description" content="05 de dezembro, às 17h, em Niterói. Reserve um presente e confirme sua presença.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://gabrieltaddei.github.io/Chadecasanova/img/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -34,7 +34,15 @@ const CONFIG = {
   },
   endereco: 'Rua Cacilda Ouro, 58',
   bairro: 'Engenho do Mato, Niterói',
-  recadoLista: 'Escolha um presente abaixo. Quando você confirma, ele sai da lista para ninguém repetir.',
+  // Como funciona a lista (aparece logo abaixo do título "Lista de presentes")
+  comoFunciona: {
+    destaque: 'Por aqui ninguém paga nada: você só reserva o presente que vai nos dar.',
+    passos: [
+      ['Escolha', 'o presente que você quer nos dar, ou que já comprou.'],
+      ['Reserve', 'com o seu nome. Ele sai da lista para ninguém repetir.'],
+      ['Compre e leve', 'onde preferir, e entregue no dia do chá.'],
+    ],
+  },
   mostrarPrecos: false,    // true mostra o preço de referência da planilha para os convidados
   entrega: 'Compre onde preferir e leve no dia do chá.',
 
@@ -239,6 +247,13 @@ img{display:block;max-width:100%}
 .casa-prog p{margin:0;font-size:1.05rem;line-height:1.35;color:var(--verde-2)}
 .casa-prog b{display:block;font-size:2.4rem;line-height:1;font-weight:500;color:var(--verde);font-variant-numeric:lining-nums}
 
+.destaque{margin:0;max-width:30ch;font-size:clamp(1.35rem,2.8vw,1.75rem);line-height:1.28;font-style:italic;font-weight:400;color:var(--vinho);text-wrap:balance}
+.passos{grid-column:1/-1;list-style:none;margin:6px 0 0;padding:20px 0 4px;border-top:1px solid var(--linha);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 28px}
+.passos li{display:flex;align-items:flex-start;gap:14px}
+.passos .num{flex:none;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--verde);display:grid;place-items:center;font-weight:600;font-size:1.05rem;font-variant-numeric:lining-nums}
+.passos p{margin:0;font-size:1rem;line-height:1.4;color:var(--verde-2)}
+.passos strong{display:block;margin-bottom:1px;font-size:1.12rem;font-weight:600;color:var(--verde)}
+@media (max-width:760px){.passos{grid-template-columns:minmax(0,1fr);gap:12px}}
 .niveis{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:6px}
 .nv{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:16px 18px 14px;border:1px solid var(--linha);border-radius:16px;background:var(--papel);color:var(--verde);text-align:left;cursor:pointer;transition:border-color .25s,background-color .25s,transform .3s var(--ease),box-shadow .3s}
 .niveis.anima .nv{animation:surge .7s var(--ease) both;animation-delay:var(--d,0s)}
@@ -419,7 +434,7 @@ img{display:block;max-width:100%}
 <body>
 
 <div class="demo-aviso" id="demoAviso" hidden>
-  Modo demonstração: as escolhas ficam só neste aparelho. Para valer de verdade, conecte a planilha (veja o LEIA-ME).
+  Modo demonstração: as reservas ficam só neste aparelho. Para valer de verdade, conecte a planilha (veja o LEIA-ME).
   <button type="button" id="demoReset">Recomeçar demonstração</button>
 </div>
 
@@ -557,7 +572,7 @@ img{display:block;max-width:100%}
   <div class="wrap lista-cab">
     <div>
       <h2 class="titulo" id="tLista" data-revela><span class="r"><span>Lista de presentes</span></span></h2>
-      <p class="texto" id="recadoLista" data-revela style="--d:.15s;margin:0"></p>
+      <p class="destaque" id="destaque" data-revela style="--d:.15s"></p>
     </div>
     <div class="casa-prog" id="progresso" hidden data-revela style="--d:.25s">
       <svg viewBox="0 0 120 112" aria-hidden="true">
@@ -571,6 +586,7 @@ img{display:block;max-width:100%}
       </svg>
       <p><b id="progNum">0</b><span id="progTxt"></span></p>
     </div>
+    <ol class="passos" id="passos" aria-label="Como funciona" data-revela style="--d:.25s"></ol>
     <div class="niveis" id="niveis" role="group" aria-label="Filtrar por nível" hidden></div>
   </div>
 
@@ -581,7 +597,7 @@ img{display:block;max-width:100%}
         <input type="search" id="busca" placeholder="Buscar presente" aria-label="Buscar presente" autocomplete="off">
       </label>
       <div class="chips" id="chips" role="group" aria-label="Categorias"></div>
-      <label class="toggle"><input type="checkbox" id="mostrarEscolhidos" checked> Mostrar escolhidos</label>
+      <label class="toggle"><input type="checkbox" id="mostrarEscolhidos" checked> Mostrar reservados</label>
     </div>
   </div>
 
@@ -598,15 +614,15 @@ img{display:block;max-width:100%}
 </footer>
 
 <button type="button" class="sacola-btn" id="sacolaBtn" hidden>
-  <svg class="traco" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
-  <span>Ver sacola</span>
+  <svg class="traco" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9.5H4zM3 7.5h18V11H3zM12 7.5v13"/><path d="M12 7.5c-1.5-3.5-6.5-4-6-1.2c.4 1.8 6 1.2 6 1.2zm0 0c1.5-3.5 6.5-4 6-1.2c-.4 1.8-6 1.2-6 1.2z"/></svg>
+  <span>Seus presentes</span>
   <span class="conta" id="sacolaConta">0</span>
 </button>
 
 <div class="painel-fundo" id="painelFundo" hidden></div>
 <aside class="painel" id="painel" role="dialog" aria-modal="true" aria-labelledby="painelTitulo" hidden>
   <div class="painel-cab">
-    <h2 id="painelTitulo">Sua sacola</h2>
+    <h2 id="painelTitulo">Seus presentes</h2>
     <button type="button" class="fechar" id="painelFechar" aria-label="Fechar">
       <svg class="traco" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
     </button>
@@ -645,6 +661,8 @@ img{display:block;max-width:100%}
     }
     return el;
   }
+  // replaceChildren transforma null em texto "null": filtra antes
+  function encher(el, ...filhos) { el.replaceChildren(...filhos.flat().filter((f) => f != null && f !== false)); }
   function desenho(paths, viewBox, classe) {
     const s = document.createElementNS(SVGNS, 'svg');
     s.setAttribute('viewBox', viewBox || '0 0 64 64'); s.setAttribute('class', 'traco ' + (classe || '')); s.setAttribute('aria-hidden', 'true');
@@ -917,7 +935,7 @@ img{display:block;max-width:100%}
       else if (e === 'esgotado') { S.sacola.delete(id); saiu.push(it.nome); }
     }
     if (saiu.length || S.sacola.size !== LS.get(NS + 'sacola', []).length) LS.set(NS + 'sacola', [...S.sacola]);
-    if (saiu.length && avisar) toast(juntar(saiu) + (saiu.length > 1 ? ' acabaram de ser escolhidos' : ' acabou de ser escolhido') + ' por outro convidado e saiu da sua sacola.');
+    if (saiu.length && avisar) toast(juntar(saiu) + (saiu.length > 1 ? ' acabaram de ser reservados' : ' acabou de ser reservado') + ' por outro convidado e saiu da sua seleção.');
   }
   const juntar = (a) => a.length < 2 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1];
 
@@ -935,7 +953,12 @@ img{display:block;max-width:100%}
     $('#heroDia').textContent = q.dia;
     $('#heroMes').textContent = q.mes;
     $('#heroOnde').replaceChildren(CONFIG.endereco, h('br'), CONFIG.bairro);
-    $('#recadoLista').textContent = CONFIG.recadoLista || '';
+    const cf = CONFIG.comoFunciona || {};
+    $('#destaque').textContent = cf.destaque || '';
+    $('#destaque').hidden = !cf.destaque;
+    $('#passos').replaceChildren(...(cf.passos || []).map(([titulo, texto], k) =>
+      h('li', null, h('span', { class: 'num', 'aria-hidden': 'true', text: String(k + 1) }), h('p', null, h('strong', { text: titulo }), texto))));
+    $('#passos').hidden = !(cf.passos || []).length;
     $('#diaData').textContent = q.semana.charAt(0).toUpperCase() + q.semana.slice(1) + ', ' + q.dia + ' de ' + q.mes.toLowerCase() + ', ' + q.hora;
     $('#diaOnde').textContent = enderecoCompleto;
     $('#lnkMapa').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(enderecoCompleto);
@@ -955,7 +978,7 @@ img{display:block;max-width:100%}
     if (pix) extra.append(h('p', null, 'Prefere dar em dinheiro? Nossa chave PIX é ', h('strong', { text: pix }), ' ',
       h('button', { type: 'button', class: 'link-btn', text: 'Copiar chave', onclick: () => copiar(pix) })));
     const zap = String(CONFIG.whatsapp || '').replace(/\D/g, '');
-    if (zap) extra.append(h('p', null, 'Ficou com dúvida ou escolheu errado? ', h('a', { href: 'https://wa.me/' + zap, target: '_blank', rel: 'noopener', text: 'Fale com a gente no WhatsApp' })));
+    if (zap) extra.append(h('p', null, 'Ficou com dúvida ou reservou errado? ', h('a', { href: 'https://wa.me/' + zap, target: '_blank', rel: 'noopener', text: 'Fale com a gente no WhatsApp' })));
   }
   function linkAgenda() {
     const fim = ALVO + (Number(CONFIG.quando.duracaoHoras) || 4) * 3600e3;
@@ -1158,7 +1181,7 @@ img{display:block;max-width:100%}
     const pct = total ? feitos / total : 0;
     $('#casaNivel').style.transform = 'translateY(' + ((1 - pct) * 92).toFixed(1) + 'px)';
     $('#progNum').textContent = feitos + ' de ' + total;
-    $('#progTxt').textContent = feitos >= total ? 'Todos os presentes foram escolhidos. Obrigado!' : (feitos === 1 ? 'presente já escolhido' : 'presentes já escolhidos');
+    $('#progTxt').textContent = feitos >= total ? 'Todos os presentes foram reservados. Obrigado!' : (feitos === 1 ? 'presente já reservado' : 'presentes já reservados');
     box.hidden = false;
   }
 
@@ -1182,7 +1205,7 @@ img{display:block;max-width:100%}
         type: 'button', class: 'nv', 'aria-pressed': String(S.nivel === n.nome), style: '--c:' + n.cor + ';--d:' + (k * 0.08).toFixed(2) + 's',
         onclick: () => { S.nivel = S.nivel === n.nome ? null : n.nome; renderNiveis(); renderChips(); renderLista(); if (S.nivel) rolarParaItens(true); },
       }, h('strong', { text: n.nome }), n.texto ? h('span', { text: n.texto }) : null,
-        h('small', { text: livres === 0 ? 'Tudo escolhido' : livres + (livres > 1 ? ' disponíveis' : ' disponível') }));
+        h('small', { text: livres === 0 ? 'Tudo reservado' : livres + (livres > 1 ? ' disponíveis' : ' disponível') }));
     }));
     if (box.hidden) { box.hidden = false; box.classList.add('anima'); setTimeout(() => box.classList.remove('anima'), 1400); }
   }
@@ -1225,14 +1248,14 @@ img{display:block;max-width:100%}
     const main = $('#lista-itens');
     main.setAttribute('aria-busy', String(!S.carregado && !S.falhou));
     if (S.falhou) {
-      main.replaceChildren(h('div', { class: 'falha' },
+      encher(main, h('div', { class: 'falha' },
         h('strong', { text: 'A lista não carregou.' }),
         h('p', { text: 'Confira sua conexão com a internet e tente de novo.' }),
         h('button', { type: 'button', class: 'btn btn-vinho', text: 'Tentar de novo', onclick: () => { S.falhou = false; renderLista(); carregar(false); } })));
       return;
     }
     if (!S.carregado) {
-      main.replaceChildren(h('section', { class: 'grupo' }, h('ul', { class: 'grade' },
+      encher(main, h('section', { class: 'grupo' }, h('ul', { class: 'grade' },
         Array.from({ length: 8 }, () => h('li', { class: 'card esqueleto', 'aria-hidden': 'true' },
           h('div', { class: 'foto' }), h('div', { class: 'linha' }), h('div', { class: 'linha curta' }))))));
       return;
@@ -1240,7 +1263,7 @@ img{display:block;max-width:100%}
     const itens = visiveis();
     if (!itens.length) {
       const temFiltro = S.busca || S.cat !== 'Todos' || S.nivel || !S.mostrarEscolhidos;
-      main.replaceChildren(h('div', { class: 'vazio' },
+      encher(main, h('div', { class: 'vazio' },
         h('p', { text: S.busca ? 'Nenhum presente encontrado para “' + S.busca + '”.' : S.itens.length ? 'Nenhum presente disponível com esse filtro.' : 'A lista ainda está vazia.' }),
         temFiltro ? h('button', { type: 'button', class: 'btn btn-mudo', text: 'Ver a lista inteira', onclick: limparFiltros }) : null));
       return;
@@ -1255,10 +1278,10 @@ img{display:block;max-width:100%}
       const gid = 'g-' + norm(cat).replace(/\W+/g, '-');
       grupos.push(h('section', { class: 'grupo', 'aria-labelledby': gid },
         h('div', { class: 'grupo-cab' }, h('h3', { id: gid, text: cat }),
-          h('span', { text: livres === 0 ? 'Tudo escolhido' : livres + (livres > 1 ? ' disponíveis' : ' disponível') })),
+          h('span', { text: livres === 0 ? 'Tudo reservado' : livres + (livres > 1 ? ' disponíveis' : ' disponível') })),
         h('ul', { class: 'grade' }, doGrupo.map(card))));
     }
-    main.replaceChildren(...grupos);
+    encher(main, ...grupos);
   }
   function limparFiltros() {
     S.busca = ''; $('#busca').value = ''; S.cat = 'Todos'; S.nivel = null; S.mostrarEscolhidos = true; $('#mostrarEscolhidos').checked = true;
@@ -1289,25 +1312,25 @@ img{display:block;max-width:100%}
     const naSacola = S.sacola.has(it.id);
     const ft = foto(it, 'foto');
     const novo = antes && antes !== est ? ' novo' : '';
-    if (est === 'esgotado') ft.append(h('span', { class: 'carimbo' + novo, text: 'Já escolhido' }));
+    if (est === 'esgotado') ft.append(h('span', { class: 'carimbo' + novo, text: 'Já reservado' }));
     if (est === 'meu') ft.append(h('span', { class: 'carimbo meu' + novo, text: 'Seu presente' }));
 
     let botao;
     if (est === 'esgotado') {
-      botao = h('button', { type: 'button', class: 'btn btn-cheio', disabled: true, text: 'Já escolhido' });
+      botao = h('button', { type: 'button', class: 'btn btn-cheio', disabled: true, text: 'Já reservado' });
     } else if (est === 'meu') {
       const confirmando = S.desfazendo === it.id, cancelando = S.cancelando === it.id;
       botao = h('button', {
         type: 'button', class: 'btn btn-cheio ' + (confirmando ? 'btn-alerta' : 'btn-mudo'), 'data-foco': it.id, disabled: cancelando,
-        text: cancelando ? 'Desfazendo…' : confirmando ? 'Toque de novo para desfazer' : 'Desfazer escolha',
+        text: cancelando ? 'Cancelando…' : confirmando ? 'Toque de novo para cancelar' : 'Cancelar reserva',
         onclick: () => desfazer(it.id),
       });
     } else {
       botao = h('button', {
         type: 'button', class: 'btn btn-cheio ' + (naSacola ? 'btn-sel' : 'btn-vinho'), 'data-foco': it.id,
-        'aria-pressed': String(naSacola), 'aria-label': (naSacola ? 'Tirar da sacola: ' : 'Escolher: ') + it.nome,
+        'aria-pressed': String(naSacola), 'aria-label': (naSacola ? 'Desmarcar: ' : 'Reservar: ') + it.nome,
         onclick: (e) => alternarSacola(it.id, e.currentTarget),
-      }, naSacola ? [ICO_CHECK(), 'Na sacola'] : 'Escolher');
+      }, naSacola ? [ICO_CHECK(), 'Selecionado'] : 'Reservar');
     }
     const extra = (it.quantidade > 1 && est !== 'esgotado')
       ? h('span', { class: 'restam', text: it.restantes + ' de ' + it.quantidade + (it.restantes === 1 ? ' disponível' : ' disponíveis') }) : null;
@@ -1337,7 +1360,7 @@ img{display:block;max-width:100%}
     const n = S.sacola.size, b = $('#sacolaBtn');
     b.hidden = n === 0 || !!S.painel;
     $('#sacolaConta').textContent = n;
-    b.setAttribute('aria-label', 'Ver sacola, ' + n + (n === 1 ? ' presente' : ' presentes'));
+    b.setAttribute('aria-label', 'Seus presentes: ' + n + (n === 1 ? ' selecionado' : ' selecionados'));
   }
   function pularSacola() {
     const b = $('#sacolaBtn');
@@ -1395,7 +1418,7 @@ img{display:block;max-width:100%}
     if (!(S.minhas[id] || []).length) delete S.minhas[id];
     salvarMinhas();
     S.cancelando = null;
-    toast(falhou ? 'Não foi possível desfazer agora. Tente de novo em instantes.' : 'Escolha desfeita. O presente voltou para a lista.');
+    toast(falhou ? 'Não foi possível desfazer agora. Tente de novo em instantes.' : 'Reserva cancelada. O presente voltou para a lista.');
     await carregar(true);
     atualizarCard(id);
   }
@@ -1486,7 +1509,7 @@ img{display:block;max-width:100%}
     if (S.painel === 'presenca-ok') {
       $('#painelTitulo').textContent = 'Presença confirmada';
       const mp = S.minhaPresenca || { nome: '', pessoas: 1 };
-      corpo.replaceChildren(
+      encher(corpo, 
         okTopo('Até dia ' + q.dia + '!', (mp.pessoas > 1 ? 'Vocês são ' + mp.pessoas + ' pessoas' : 'Você confirmou') + ' para ' + q.semana + ', ' + q.dia + ' de ' + q.mes.toLowerCase() + ', ' + q.hora + '.'),
         h('p', { class: 'nota', text: enderecoCompleto }),
         linksEvento(),
@@ -1511,21 +1534,21 @@ img{display:block;max-width:100%}
           h('textarea', { id: 'fMsg', name: 'mensagem', rows: '3', maxlength: '500' })),
         S.aviso ? h('p', { class: 'aviso', role: 'alert', text: S.aviso }) : null,
         h('button', { type: 'submit', class: 'btn btn-vinho btn-cheio', disabled: S.enviando, text: S.enviando ? 'Confirmando…' : 'Confirmar presença' }));
-      corpo.replaceChildren(h('p', { class: 'nota', text: q.semana.charAt(0).toUpperCase() + q.semana.slice(1) + ', ' + q.dia + ' de ' + q.mes.toLowerCase() + ', ' + q.hora + '. ' + enderecoCompleto + '.' }), form);
+      encher(corpo, h('p', { class: 'nota', text: q.semana.charAt(0).toUpperCase() + q.semana.slice(1) + ', ' + q.dia + ' de ' + q.mes.toLowerCase() + ', ' + q.hora + '. ' + enderecoCompleto + '.' }), form);
       corpo.querySelector('#fNome').value = rascunho.nome || '';
       corpo.querySelector('#fMsg').value = rascunho.msg || '';
       return;
     }
 
     if (S.painel === 'sucesso' && S.sucesso) {
-      $('#painelTitulo').textContent = 'Presentes confirmados';
+      $('#painelTitulo').textContent = 'Presentes reservados';
       const primeiro = S.sucesso.nome.split(' ')[0];
       const pix = CONFIG.pix && String(CONFIG.pix.chave || '').trim();
-      corpo.replaceChildren(
+      encher(corpo, 
         okTopo('Obrigado, ' + primeiro + '!', S.sucesso.itens.length > 1 ? 'Estes presentes agora estão reservados no seu nome:' : 'Este presente agora está reservado no seu nome:'),
         h('ul', { class: 'lista-ok' }, S.sucesso.itens.map((it) => {
           const link = urlLink(it.link);
-          return h('li', null, h('span', { text: it.nome }), link ? h('a', { href: link, target: '_blank', rel: 'noopener', text: 'Ver onde comprar' }) : null);
+          return h('li', null, h('span', { text: it.nome }), link ? h('a', { href: link, target: '_blank', rel: 'noopener', text: 'Sugestão de onde comprar' }) : null);
         })),
         CONFIG.entrega ? h('p', { class: 'nota', text: CONFIG.entrega }) : null,
         pix ? h('div', { class: 'pix' }, h('p', { text: 'Prefere enviar o valor por PIX?' }),
@@ -1536,12 +1559,12 @@ img{display:block;max-width:100%}
       return;
     }
 
-    $('#painelTitulo').textContent = 'Sua sacola';
+    $('#painelTitulo').textContent = 'Seus presentes';
     const itens = [...S.sacola].map(porId).filter(Boolean);
     if (!itens.length) {
-      corpo.replaceChildren(
+      encher(corpo, 
         S.aviso ? h('p', { class: 'aviso', role: 'alert', text: S.aviso }) : null,
-        h('p', { class: 'nota', text: 'Sua sacola está vazia. Toque em “Escolher” nos presentes que você quer dar.' }),
+        h('p', { class: 'nota', text: 'Nenhum presente selecionado ainda. Toque em “Reservar” no presente que você quer nos dar.' }),
         h('button', { type: 'button', class: 'btn btn-vinho btn-cheio', text: 'Voltar para a lista', onclick: fecharPainel }));
       return;
     }
@@ -1553,15 +1576,15 @@ img{display:block;max-width:100%}
         h('textarea', { id: 'fMsg', name: 'mensagem', rows: '3', maxlength: '500' })),
       S.aviso ? h('p', { class: 'aviso', role: 'alert', text: S.aviso }) : null,
       h('button', { type: 'submit', class: 'btn btn-vinho btn-cheio', disabled: S.enviando,
-        text: S.enviando ? 'Confirmando…' : (n > 1 ? 'Confirmar ' + n + ' presentes' : 'Confirmar presente') }));
-    corpo.replaceChildren(
+        text: S.enviando ? 'Reservando…' : (n > 1 ? 'Reservar ' + n + ' presentes' : 'Reservar presente') }));
+    encher(corpo, 
       h('ul', { class: 'itens-sacola' }, itens.map((it) => h('li', null,
         foto(it, 'mini'),
         h('div', null, h('div', { class: 'nome', text: it.nome }), (CONFIG.mostrarPrecos && it.preco != null) ? h('div', { class: 'val', text: dinheiro(it.preco) }) : null),
         h('button', { type: 'button', class: 'remover', 'aria-label': 'Remover ' + it.nome, text: 'Remover', disabled: S.enviando,
           onclick: () => { S.sacola.delete(it.id); salvarSacola(); S.aviso = ''; renderPainel(); renderSacolaBtn(); atualizarCard(it.id); } })))),
       (CONFIG.mostrarPrecos && total > 0) ? h('div', { class: 'total' }, h('span', { text: 'Total de referência' }), h('span', { text: dinheiro(total) })) : null,
-      h('p', { class: 'nota', text: 'Ao confirmar, ' + (n > 1 ? 'esses presentes saem' : 'esse presente sai') + ' da lista para os outros convidados. ' + (CONFIG.entrega || '') }),
+      h('p', { class: 'nota', text: 'Nada é pago aqui. Ao reservar, ' + (n > 1 ? 'estes presentes ficam no seu nome e saem' : 'este presente fica no seu nome e sai') + ' da lista para os outros convidados. ' + (CONFIG.entrega || '') }),
       form);
     corpo.querySelector('#fNome').value = rascunho.nome || '';
     corpo.querySelector('#fMsg').value = rascunho.msg || '';
@@ -1618,8 +1641,8 @@ img{display:block;max-width:100%}
       const nomes = r.indisponiveis.map((id) => (porId(id) || {}).nome).filter(Boolean);
       r.indisponiveis.forEach((id) => S.sacola.delete(id));
       salvarSacola();
-      S.aviso = (nomes.length ? juntar(nomes) + (nomes.length > 1 ? ' acabaram de ser escolhidos' : ' acabou de ser escolhido') : 'Um dos presentes acabou de ser escolhido')
-        + ' por outro convidado e saiu da sua sacola. Nada foi reservado ainda: confira e confirme de novo.';
+      S.aviso = (nomes.length ? juntar(nomes) + (nomes.length > 1 ? ' acabaram de ser reservados' : ' acabou de ser reservado') : 'Um dos presentes acabou de ser reservado')
+        + ' por outro convidado e saiu da sua seleção. Nada foi reservado ainda: confira e reserve de novo.';
       await carregar(true, false);
       renderPainel();
       return;
