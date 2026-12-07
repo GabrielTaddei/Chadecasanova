@@ -44,6 +44,7 @@ const CONFIG = {
     ],
   },
   mostrarPrecos: false,    // true mostra o preço de referência da planilha para os convidados
+  mostrarLinks: false,     // true mostra o link de loja (coluna Link) depois que o convidado reserva
   entrega: 'Compre onde preferir e leve no dia do chá.',
 
   // Escala de níveis dos presentes. A coluna "Nível" da planilha usa estes nomes.
@@ -1566,7 +1567,7 @@ img{display:block;max-width:100%}
       encher(corpo, 
         okTopo('Obrigado, ' + primeiro + '!', S.sucesso.itens.length > 1 ? 'Estes presentes agora estão reservados no seu nome:' : 'Este presente agora está reservado no seu nome:'),
         h('ul', { class: 'lista-ok' }, S.sucesso.itens.map((it) => {
-          const link = urlLink(it.link);
+          const link = CONFIG.mostrarLinks ? urlLink(it.link) : '';
           return h('li', null, h('span', { text: it.nome }), link ? h('a', { href: link, target: '_blank', rel: 'noopener', text: 'Sugestão de onde comprar' }) : null);
         })),
         CONFIG.entrega ? h('p', { class: 'nota', text: CONFIG.entrega }) : null,
